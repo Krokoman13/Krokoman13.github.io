@@ -1,7 +1,7 @@
 // Game configuration — edit this file for a new game (see README.md).
 window.GAME_DATA = {
-  "title": "Combination Check",
-  "subtitle": "Select three. Confirm the code.",
+  "title": "Combinatiecheck",
+  "subtitle": "Kies drie codes die bij elkaar horen.",
   "combos": [
     [
       { "id": "suspension", "label": "Fs" },

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Combination Check</title>
+<title>Combinatiecheck</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,9 +13,9 @@
 <div class="app">
 
   <header class="site-header">
-    <p class="eyebrow">Enter the code</p>
-    <h1 id="game-title">Combination Check</h1>
-    <p id="game-subtitle" class="subtitle">Select three. Confirm the code.</p>
+    <p class="eyebrow">Voer de code in</p>
+    <h1 id="game-title">Combinatiecheck</h1>
+    <p id="game-subtitle" class="subtitle">Kies drie codes die bij elkaar horen.</p>
 
     <div class="game-status">
       <span id="timer-display" class="timer-display" aria-hidden="true">⏱ 0:10:00</span>
@@ -23,7 +23,7 @@
     </div>
     
     <div class="actions">
-      <button id="lock-btn" class="lock-btn" type="button" disabled aria-describedby="lock-hint">Lock it in</button>
+      <button id="lock-btn" class="lock-btn" type="button" disabled aria-describedby="lock-hint">Score vastleggen</button>
     </div>
     <p id="lock-hint" class="lock-hint" hidden></p>
   </header>
@@ -31,19 +31,19 @@
   <div class="dial-row" id="dial-row" aria-hidden="true"></div>
 
   <main>
-    <section class="tray" aria-label="Current selection">
+    <section class="tray" aria-label="Huidige selectie">
       <div class="tray-slot" data-slot="0"><span class="tray-empty">&mdash;</span></div>
       <div class="tray-slot" data-slot="1"><span class="tray-empty">&mdash;</span></div>
       <div class="tray-slot" data-slot="2"><span class="tray-empty">&mdash;</span></div>
     </section>
 
     <div class="actions">
-      <button id="check-btn" class="check-btn" type="button" disabled aria-describedby="guess-stakes">Check combination</button>
+      <button id="check-btn" class="check-btn" type="button" disabled aria-describedby="guess-stakes">Controleer combinatie</button>
 
     </div>
     <p id="guess-stakes" class="guess-stakes" hidden></p>
 
-    <section class="options-grid" id="options-grid" aria-label="Available options"></section>
+    <section class="options-grid" id="options-grid" aria-label="Beschikbare opties"></section>
 
     <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
   </main>
@@ -55,7 +55,7 @@
     </div>
 
     <div class="footer-actions">
-      <button id="reset-btn" class="reset-link" type="button">Reset progress</button>
+      <button id="reset-btn" class="reset-link" type="button">Voortgang wissen</button>
     </div>
   </footer>
 

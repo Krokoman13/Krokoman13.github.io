@@ -296,7 +296,7 @@ function updateLockButton() {
   const found = state.solvedComboKeys.size;
   const needed = state.lockInMinCorrectCombos - found;
   if (isGameActive() && needed > 0) {
-    els.lockHint.textContent = 'Find ' + needed + ' or more combinations to be able to stop the game and permanently lock your score';
+    els.lockHint.textContent = 'Vind ' + needed + ' of meer combinaties om het spel te kunnen stoppen en je score definitief vast te leggen';
     els.lockHint.hidden = false;
   } else {
     els.lockHint.textContent = '';
@@ -309,7 +309,7 @@ function maybeAutoLockIn() {
 
   endGame('locked');
   updateStatsText();
-  showFeedback('All combinations found — score locked in.', 'success');
+  showFeedback('Alle combinaties gevonden — score vastgelegd.', 'success');
   return true;
 }
 
@@ -320,7 +320,7 @@ function init() {
   try {
     data = loadGameData();
   } catch (err) {
-    showFeedback('Could not load game data. Check that data.js exists and is valid.', 'error');
+    showFeedback('Kon de spelgegevens niet laden. Controleer of data.js bestaat en geldig is.', 'error');
     return;
   }
 
@@ -415,11 +415,11 @@ function renderOptions() {
     if (isSolved) {
       btn.classList.add('solved');
       btn.disabled = true;
-      btn.setAttribute('aria-label', opt.label + ' (already solved)');
+      btn.setAttribute('aria-label', opt.label + ' (al gevonden)');
     } else if (!isGameActive()) {
       btn.classList.add('expired');
       btn.disabled = true;
-      btn.setAttribute('aria-label', opt.label + ' (game ended)');
+      btn.setAttribute('aria-label', opt.label + ' (spel afgelopen)');
     } else {
       btn.setAttribute('aria-pressed', String(isSelected));
       if (isSelected) btn.classList.add('selected');
@@ -450,19 +450,19 @@ function renderTray() {
 function updateProgressText() {
   const total = state.validCombos.length;
   const found = state.solvedComboKeys.size;
-  els.progressText.textContent = total ? found + ' of ' + total + ' found' : '';
+  els.progressText.textContent = total ? found + ' van ' + total + ' gevonden' : '';
 }
 
 function updateStatsText() {
-  const wrongLabel = state.wrongAttempts === 1 ? 'wrong attempt' : 'wrong attempts';
+  const wrongLabel = state.wrongAttempts === 1 ? 'foute poging' : 'foute pogingen';
   const openedAt = state.firstOpenedAt ? new Date(state.firstOpenedAt) : null;
   const openedLabel = openedAt && !Number.isNaN(openedAt.getTime())
-    ? 'Started ' + openedAt.toLocaleString()
+    ? 'Gestart op ' + openedAt.toLocaleString('nl-NL')
     : '';
 
   const parts = [state.wrongAttempts + ' ' + wrongLabel, openedLabel];
-  if (state.endedReason === 'locked') parts.unshift('Locked in');
-  if (state.endedReason === 'expired') parts.unshift('Time expired');
+  if (state.endedReason === 'locked') parts.unshift('Score vastgelegd');
+  if (state.endedReason === 'expired') parts.unshift('Tijd is om');
 
   els.statsText.textContent = parts.filter(Boolean).join(' · ');
 }
@@ -484,13 +484,13 @@ function updateGuessStakes() {
   const gain = correctGuessBase * (state.solvedOrder.length + 1);
   els.guessStakes.innerHTML = '';
   const label = document.createElement('span');
-  label.textContent = 'Next guess: ';
+  label.textContent = 'Volgende poging: ';
   const win = document.createElement('span');
   win.className = 'stake-gain';
-  win.textContent = '+' + gain + ' if right';
+  win.textContent = '+' + gain + ' bij goed';
   const lose = document.createElement('span');
   lose.className = 'stake-loss';
-  lose.textContent = '−' + wrongGuessPenalty + ' if wrong';
+  lose.textContent = '−' + wrongGuessPenalty + ' bij fout';
   els.guessStakes.append(label, win, ' · ', lose);
   els.guessStakes.hidden = false;
 }
@@ -525,7 +525,7 @@ function onOptionClick(id) {
     state.selected.push(id);
   } else {
     triggerTrayEffect('error');
-    showFeedback('Only three at a time — remove one to swap it out.', 'error');
+    showFeedback('Maximaal drie tegelijk — haal er eerst een weg om te wisselen.', 'error');
     return;
   }
   clearFeedback();
@@ -548,12 +548,12 @@ function onCheck() {
       recomputeSolvedOptionIds();
     }
     triggerTrayEffect('success');
-    showFeedback('Correct! That combination is locked in.', 'success');
+    showFeedback('Goed! Die combinatie staat vast.', 'success');
   } else {
     state.wrongAttempts += 1;
     saveProgress();
     triggerTrayEffect('error');
-    showFeedback('Not quite — try a different combination.', 'error');
+    showFeedback('Net niet — probeer een andere combinatie.', 'error');
   }
 
   state.selected = [];
@@ -571,7 +571,7 @@ function onCheck() {
 function onLockIn() {
   if (!canLockIn()) return;
 
-  const ok = window.confirm('Lock in your score and end the game? This can\'t be undone.');
+  const ok = window.confirm('Je score vastleggen en het spel beëindigen? Dit kan niet ongedaan worden gemaakt.');
   if (!ok) return;
 
   endGame('locked');
@@ -580,7 +580,7 @@ function onLockIn() {
 }
 
 function onReset() {
-  const ok = window.confirm('Reset all progress on this device? This cannot be undone.');
+  const ok = window.confirm('Alle voortgang op dit apparaat wissen? Dit kan niet ongedaan worden gemaakt.');
   if (!ok) return;
 
   stopTimer();
@@ -590,7 +590,7 @@ function onReset() {
   try {
     data = loadGameData();
   } catch (err) {
-    showFeedback('Could not load game data. Check that data.js exists and is valid.', 'error');
+    showFeedback('Kon de spelgegevens niet laden. Controleer of data.js bestaat en geldig is.', 'error');
     return;
   }
 
