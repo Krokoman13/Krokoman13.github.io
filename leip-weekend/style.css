@@ -277,6 +277,28 @@ h1#game-title {
   cursor: not-allowed;
 }
 
+.lock-hint {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  opacity: 0.7;
+  margin: -8px 0 16px;
+}
+
+.guess-stakes {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  margin: -8px 0 16px;
+  color: var(--ink);
+}
+
+.guess-stakes > span:first-child { opacity: 0.7; }
+.stake-gain { color: var(--success); }
+.stake-loss { color: var(--danger); }
+
 /* Feedback message */
 
 .feedback {

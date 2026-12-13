@@ -45,7 +45,9 @@ const els = {
   progressText: document.getElementById('progress-text'),
   statsText: document.getElementById('stats-text'),
   resetBtn: document.getElementById('reset-btn'),
-  lockBtn: document.getElementById('lock-btn')
+  lockBtn: document.getElementById('lock-btn'),
+  lockHint: document.getElementById('lock-hint'),
+  guessStakes: document.getElementById('guess-stakes')
 };
 
 function comboKey(ids) {
@@ -289,6 +291,17 @@ function updateScoreDisplay(remaining) {
 
 function updateLockButton() {
   els.lockBtn.disabled = !canLockIn();
+
+  // Explain why the button is still disabled while the game is running.
+  const found = state.solvedComboKeys.size;
+  const needed = state.lockInMinCorrectCombos - found;
+  if (isGameActive() && needed > 0) {
+    els.lockHint.textContent = 'Find ' + needed + ' or more combinations to be able to stop the game and permanently lock your score';
+    els.lockHint.hidden = false;
+  } else {
+    els.lockHint.textContent = '';
+    els.lockHint.hidden = true;
+  }
 }
 
 function maybeAutoLockIn() {
@@ -456,6 +469,30 @@ function updateStatsText() {
 
 function updateCheckButton() {
   els.checkBtn.disabled = !isGameActive() || state.selected.length !== 3;
+  updateGuessStakes();
+}
+
+// Shows what the next check is worth: the nth correct combo earns base × n,
+// a wrong one always costs the flat penalty.
+function updateGuessStakes() {
+  if (!isGameActive()) {
+    els.guessStakes.textContent = '';
+    els.guessStakes.hidden = true;
+    return;
+  }
+  const { wrongGuessPenalty, correctGuessBase } = state.scoring;
+  const gain = correctGuessBase * (state.solvedOrder.length + 1);
+  els.guessStakes.innerHTML = '';
+  const label = document.createElement('span');
+  label.textContent = 'Next guess: ';
+  const win = document.createElement('span');
+  win.className = 'stake-gain';
+  win.textContent = '+' + gain + ' if right';
+  const lose = document.createElement('span');
+  lose.className = 'stake-loss';
+  lose.textContent = '−' + wrongGuessPenalty + ' if wrong';
+  els.guessStakes.append(label, win, ' · ', lose);
+  els.guessStakes.hidden = false;
 }
 
 function clearFeedback() {

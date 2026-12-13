@@ -23,8 +23,9 @@
     </div>
     
     <div class="actions">
-      <button id="lock-btn" class="lock-btn" type="button" disabled>Lock it in</button>
+      <button id="lock-btn" class="lock-btn" type="button" disabled aria-describedby="lock-hint">Lock it in</button>
     </div>
+    <p id="lock-hint" class="lock-hint" hidden></p>
   </header>
 
   <div class="dial-row" id="dial-row" aria-hidden="true"></div>
@@ -37,9 +38,10 @@
     </section>
 
     <div class="actions">
-      <button id="check-btn" class="check-btn" type="button" disabled>Check combination</button>
+      <button id="check-btn" class="check-btn" type="button" disabled aria-describedby="guess-stakes">Check combination</button>
 
     </div>
+    <p id="guess-stakes" class="guess-stakes" hidden></p>
 
     <section class="options-grid" id="options-grid" aria-label="Available options"></section>
 
