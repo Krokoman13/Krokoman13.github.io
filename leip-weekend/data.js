@@ -33,6 +33,56 @@ window.GAME_DATA = {
       { "id": "dammen", "label": "10X" },
       { "id": "water-dam", "label": "H2" },
     ],
+    [
+      { "id": "maltese", "label": "356" },
+      { "id": "boxer", "label": "XL" },
+      { "id": "pitbull", "label": "305" },
+    ],
+    [
+      { "id": "iris", "label": "Ø12" },
+      { "id": "lotus", "label": "111" },
+      { "id": "daisy", "label": "SL" },
+    ],
+    [
+      { "id": "eyeball", "label": "20/20" },
+      { "id": "needle-eye", "label": "M19" },
+      { "id": "hurricane-eye", "label": "Cat5" },
+    ],
+    [
+      { "id": "cheese-wheels", "label": "48+" },
+      { "id": "letter-k", "label": "#11" },
+      { "id": "cheese-cubes", "label": "6F" },
+    ],
+    [
+      { "id": "duvel", "label": "8.5" },
+      { "id": "lucifer", "label": "1826" },
+      { "id": "demon", "label": "616" },
+    ],
+    [
+      { "id": "spiders", "label": "8/8" },
+      { "id": "spinning", "label": "90" },
+      { "id": "spinbinder", "label": "2H" },
+    ],
+    [
+      { "id": "trump", "label": "45/47" },
+      { "id": "donald-duck", "label": "313" },
+      { "id": "ronald-mcdonald", "label": "JP" },
+    ],
+    [
+      { "id": "xbox", "label": "512" },
+      { "id": "x-men", "label": "'63" },
+      { "id": "x-twitter", "label": "280" },
+    ],
+    [
+      { "id": "deadly-sins", "label": "P1" },
+      { "id": "dwarfs", "label": "1937" },
+      { "id": "wonders", "label": "1/7" },
+    ],
+    [
+      { "id": "bommen-granaten", "label": "TT" },
+      { "id": "duizendpoot", "label": "1306" },
+      { "id": "duizendknoop", "label": "Fj" },
+    ],
   ],
   "timer": {
     "durationSeconds": 7200
